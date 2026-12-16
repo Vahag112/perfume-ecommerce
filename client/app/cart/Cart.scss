@@ -1,0 +1,122 @@
+.cart{
+    padding: 70px 0px;
+    min-height: 90dvh;
+
+
+    .container{
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        gap: 20px;
+
+
+        .checkout_btn{
+            padding: 5px 25px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background: #9B7B5A;
+            color: white;
+            transition: .2s;
+
+            &:hover{
+                background: #9e531c;
+            }
+        }
+
+        .item{
+            padding: 20px;
+            width: 70%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 10px;
+            cursor: pointer;
+            img{
+                width: 100px;
+            }
+
+            .content1{
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                gap: 30px;
+            }
+            .box{
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                justify-content: center;
+                gap: 5px;
+
+                h3{
+                    text-align: center;
+                    font-weight: normal;
+                }
+
+                .volume{
+                    color: #A3A3A3;
+                }
+
+                .price{
+                    margin-top: 5px;
+                    color: #9B7B5A;
+                    font-size: 25px;
+                }
+
+                span{
+                    color: #265d3a;
+                }
+            }
+
+
+            .content2{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+
+
+                .addBtn{
+                    padding: 5px 25px;
+                    border-radius: 15px;
+                    background: transparent;
+                    color: #9B7B5A;
+                    border: 1px solid #9B7B5A;
+                    font-size: 15px;
+                    transition: .2s;
+
+
+                    &:hover{
+                        color: #9e531c;
+                        border:1px solid #9e531c;
+                    }
+                    
+                }
+
+                .removeBtn{
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    background: transparent;
+                    border: none;
+                    color: #6B7280;
+                    font-size: 14px;
+                    transition: .2s;
+
+                    svg{
+                        font-size: 24px;
+                    }
+
+                    &:hover{
+                        color: #652020;
+                    }
+                }
+            }
+        }
+    }
+}

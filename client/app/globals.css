@@ -1,0 +1,49 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body{
+  font-family: var(--font-satoshi), sans-serif;
+  background: black;
+  color: white;
+}
+
+header, main, footer{
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.container{
+  max-width: 1236px;
+  margin: 0 auto;
+  width: 95%;
+}
+
+
+button{
+  cursor: pointer;
+  font-family: var(--font-inter) sans-serif;
+}
+
+a{
+  text-decoration: none;
+}
+
+
+ul{
+  list-style: none;
+}
+
+
+img, svg, button{
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}
+
+
+
+

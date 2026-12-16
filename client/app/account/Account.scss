@@ -1,0 +1,54 @@
+.account{
+    padding: 60px 0px;
+
+
+    .container{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 50px;
+
+        h2{
+            font-size: clamp(30px, 6vw, 50px);
+            color: #AB572D;
+            font-weight: normal;
+        }
+
+
+        .content{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            align-self: flex-start;
+
+            .avatar_div{
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                border: 4px solid #AB572D;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img{
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+
+
+                input{
+                    display: none;
+                }
+            }
+
+            h3{
+                font-size: 25px;
+            }
+        }
+    }
+}

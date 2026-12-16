@@ -1,0 +1,169 @@
+.articles {
+    padding: 73px 0px;
+
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 100px;
+
+        h2 {
+            font-size: clamp(35px, 5vw, 50px);
+            color: #AB572D;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        .slider-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .viewport {
+            max-width: 1171px;
+            width: 100%;
+            min-width: 0;
+
+            .swiper-slide {
+                height: auto;
+            }
+        }
+
+        .next,
+        .prev {
+            flex-shrink: 0;
+            background: transparent;
+            color: #9ca3af;
+            font-size: 40px;
+            border: none;
+            cursor: pointer;
+
+            &:hover:not(:disabled) {
+                color: white;
+            }
+
+            &:disabled,
+            &.swiper-button-disabled {
+                opacity: 0.25;
+                cursor: default;
+            }
+        }
+
+        .item {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 46px;
+
+            img {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                object-fit: contain;
+            }
+
+            .box {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                justify-content: space-between;
+                flex: 1;
+                min-height: 278px;
+            }
+
+            .texts {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                gap: 5px;
+            }
+
+            h3 {
+                font-size: clamp(17px, 2vw, 20px);
+            }
+
+            p {
+                font-size: clamp(13px, 2vw, 16px);
+
+            }
+
+            button {
+                padding: 8px 35px;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: bold;
+                background: transparent;
+                border: 1px solid white;
+                color: white;
+                transition: .3s ease;
+                cursor: pointer;
+
+                &:hover {
+                    background: white;
+                    color: black;
+                }
+            }
+        }
+    }
+}
+
+
+
+
+
+@media (max-width: 650px) {
+    .articles > .container{
+        gap: 70px;
+
+        .viewport {
+            .swiper-slide {
+
+                .item{
+
+
+                    .box{
+                        justify-content: start;
+                        gap: 40px;
+                        min-height: auto ;
+                    }
+                    img{
+                        width: auto;
+                        align-self: center;
+                    }
+                }
+            }
+
+        }
+    }
+}
+
+
+@media (max-width: 430px) {
+    .articles > .container{
+        .viewport {
+            .swiper-slide {
+
+                .item{
+
+
+                    .box{
+                        justify-content: start;
+                        gap: 40px;
+                        min-height: auto ;
+                    }
+                    img{
+                        width: 100%;
+                        align-self: center;
+                    }
+                }
+            }
+
+        }
+    }
+}

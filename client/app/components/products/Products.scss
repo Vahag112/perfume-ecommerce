@@ -1,0 +1,137 @@
+.products {
+  padding: 73px 0;
+  background-color: #09090b;
+  color: #ffffff;
+  overflow-x: hidden;
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 55px;
+
+  
+
+    .slider-box {
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+      padding-inline: clamp(28px, 5vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .swiper {
+        max-width: 1151px;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .swiper-slide {
+        height: auto;
+      }
+
+      .item {
+        padding-block: 10px 25px;
+        background: linear-gradient(to right, #0E0E0E, #191919);
+        border-radius: 10px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        height: 442px;
+        gap: 11px;
+
+        .box {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          width: 100%;
+        }
+
+        img {
+          width: 100%;
+          height: 345px;
+          object-fit: contain;
+        }
+
+        h3 {
+          font-size: 20px;
+          font-weight: 500;
+          color: white;
+        }
+
+        .meta {
+          display: flex;
+          gap: 12px;
+          font-size: 16px;
+
+          .price {
+            color: #c86d2d;
+            font-weight: bold;
+          }
+
+          .volume {
+            color: #9ca3af;
+          }
+        }
+      }
+
+      button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+
+        background: transparent;
+        border: none;
+        color: #9ca3af;
+        font-size: 36px;
+        line-height: 1;
+        padding: 8px;
+        cursor: pointer;
+        z-index: 2;
+
+        transition: color 0.2s ease, opacity 0.2s ease;
+
+        &:hover:not(.swiper-button-disabled) {
+          color: #ffffff;
+        }
+
+        &.swiper-button-disabled {
+          opacity: 0.25;
+          cursor: default;
+          pointer-events: none;
+        }
+
+        &.swiper-button-lock {
+          display: none;
+        }
+      }
+
+      .prev { left: 0; }
+      .next { right: 0; }
+    }
+  }
+}
+
+/* Skeleton — առանց փոփոխության */
+
+@media (max-width: 600px) {
+  .products {
+    padding: 55px 0;
+
+    .container {
+      gap: 35px;
+
+      .slider-box button {
+        font-size: 30px;
+        padding: 4px;
+      }
+    }
+  }
+}

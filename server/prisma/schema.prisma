@@ -1,0 +1,145 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  CARD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id               String  @id @default(uuid())
+  username         String  @unique
+  password         String
+  refreshTokenHash String?
+  role             Role    @default(USER)
+  avatar           String?
+
+  wishList WishList[]
+  cart     CartItem[]
+  orders   Order[]
+
+  @@map("users")
+}
+
+model Product {
+  id            String @id @default(uuid())
+  name          String
+  price         Int
+  volume        Int
+  reviews_count Int
+  img           String
+  description   String
+
+  cart       CartItem[]
+  wishList   WishList[]
+  orderItems OrderItem[]
+
+  @@map("products")
+}
+
+model WishList {
+  id String @id @default(uuid())
+
+  userId    String
+  productId String
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("wish_list")
+}
+
+model Article {
+  id          String @id() @default(uuid())
+  title       String
+  description String
+  img         String
+
+  @@map("articles")
+}
+
+model CartItem {
+  id        String @id @default(uuid())
+  userId    String
+  productId String
+  quantity  Int    @default(1)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("cart_items")
+}
+
+model Order {
+  id            String        @id @default(uuid())
+  userId        String
+  totalAmount   Int           @map("total_amount")
+  status        OrderStatus   @default(PENDING)
+  paymentStatus PaymentStatus @default(PENDING) @map("payment_status")
+  paymentMethod PaymentMethod @map("payment_method")
+
+  customerName String  @map("customer_name")
+  phone        String
+  address      String
+  city         String
+  comment      String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String @id @default(uuid())
+  orderId      String @map("order_id")
+  productId    String? @map("product_id")
+
+  productName  String @map("product_name")
+  productImage String @map("product_image")
+  unitPrice    Int    @map("unit_price")
+  volume       Int
+  quantity     Int
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@map("order_items")
+}

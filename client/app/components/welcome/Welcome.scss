@@ -1,0 +1,29 @@
+.welcome{
+    min-height: 564px;
+    background-image:url('/images/welcomeBg.png') ;
+    background-size: cover;
+
+    .container{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        min-height: 564px;
+        gap: 30px;
+
+        h2{
+            color: #AB572D;
+            font-size: clamp(28px , 6vw, 50px);
+            font-weight: 500;
+        }
+        p{
+            max-width: 746px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: clamp(15px, 3vw, 22px);
+            
+            font-weight: lighter;
+        }
+    }
+}

@@ -1,0 +1,31 @@
+.about{
+    margin-top: 70px ;
+    min-height: 618px;
+    background-image: url('/images/aboutus_fone.png');
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    .container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 58px;
+
+
+        p{
+            font-size: clamp(15px, 3vw, 20px);
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2{
+            font-size: clamp(30px, 6vw, 50px);
+        }
+    }
+}

@@ -1,0 +1,45 @@
+.saleBanner {
+    background-image: url('/images/perfumeFone.png');
+    min-height: 538px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        gap: 17px;
+
+
+        h2 {
+            font-size: clamp(30px, 5vw, 50px);
+            font-weight: normal;
+
+        }
+
+        p {
+            font-size: clamp(15px, 3vw, 20px);
+            font-weight: lighter;
+            max-width: 560px;
+            width: 100%;
+        }
+
+
+        button {
+            background: #AB572D;
+            border: none;
+            padding: clamp(10px, 1.2vw, 14px) clamp(20px, 2.5vw, 30px);
+            border-radius: 10px;
+            font-size: clamp(14px, 1.2vw, 16px);
+            color: white;
+            font-weight: bold;
+            margin-top: clamp(25px, 4vw, 51px);
+            cursor: pointer;
+        }
+    }
+}

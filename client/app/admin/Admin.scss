@@ -1,0 +1,123 @@
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f7f7;
+    color: #171717;
+
+    .admin-sidebar {
+        width: 250px;
+        min-height: 100vh;
+        background: #09090b;
+        color: white;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+
+        .admin-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 60px;
+
+            a {
+                font-size: 23px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                color: white;
+                text-decoration: none;
+            }
+
+            span {
+                font-size: 10px;
+                letter-spacing: 2px;
+                color: #AB572D;
+            }
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            a {
+                padding: 13px 15px;
+                color: #a1a1aa;
+                text-decoration: none;
+                border-radius: 6px;
+                transition: .2s;
+
+                &:hover {
+                    background: #27272a;
+                    color: white;
+                }
+            }
+        }
+
+        .admin-sidebar-bottom {
+            margin-top: auto;
+
+            a {
+                color: #AB572D;
+                text-decoration: none;
+                font-size: 14px;
+            }
+        }
+    }
+
+    .admin-main {
+        flex: 1;
+        margin-left: 250px;
+        min-width: 0;
+
+        .admin-header {
+            height: 80px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+
+            h2 {
+                font-size: 18px;
+                font-weight: 600;
+            }
+
+            span {
+                font-size: 13px;
+                color: #888;
+            }
+        }
+
+        .admin-content {
+            padding: 35px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+
+    .admin-layout {
+
+        .admin-sidebar {
+            width: 190px;
+            padding: 25px 12px;
+        }
+
+        .admin-main {
+            margin-left: 190px;
+
+            .admin-content {
+                padding: 20px;
+            }
+
+            .admin-header {
+                padding: 0 20px;
+            }
+        }
+    }
+}
